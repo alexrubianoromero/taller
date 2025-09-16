@@ -50,7 +50,7 @@ $sql_placas = "select cli.nombre,cli.identi,cli.direccion,cli.telefono,car.placa
 from $tabla4 as car
 inner join $tabla3 as cli on (cli.idcliente = car.propietario)
 inner join $tabla14 as o  on (o.placa = car.placa) 
- where o.id = '".$_GET['idorden']."'   and   o.id_empresa = '".$_SESSION['id_empresa']."'  and o.estado = '0' ";
+ where o.id = '".$_GET['idorden']."'   and   o.id_empresa = '2'  and o.estado = '0' ";
  
  //echo '<br>'.$sql_placas;
 $datos = mysql_query($sql_placas,$conexion);

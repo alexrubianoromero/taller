@@ -114,7 +114,7 @@ values (
 
 '19',
 
-'".$_SESSION['id_empresa']."',
+'2',
 
 '0',
 
@@ -137,7 +137,7 @@ $consulta_grabar_ordenes_traz = mysql_query($sql_grabar_orden_traz,$conexion);
 
 
 
-$sql_actualizar_contaor = "update $tabla10 set  contaor = '".$_POST['orden_numero']."'  where   id_empresa = '".$_SESSION['id_empresa']."' "; 
+$sql_actualizar_contaor = "update $tabla10 set  contaor = '".$_POST['orden_numero']."'  where   id_empresa = '2' "; 
 
 $consulta = mysql_query($sql_actualizar_contaor,$conexion);
 
@@ -151,7 +151,7 @@ $consulta = mysql_query($sql_actualizar_contaor,$conexion);
 
 ///se debe actualizar el numero del id de la orden para los items creados para que los items queden bien creados con el numero del id de la orden
 
-$sql_traer_id_orden = "select max(id) as id  from $tabla14 where placa = '".$_POST['placa']."'   and id_empresa = '".$_SESSION['id_empresa']."'  ";
+$sql_traer_id_orden = "select max(id) as id  from $tabla14 where placa = '".$_POST['placa']."'   and id_empresa = '2'  ";
 
 //echo '<br>'.$sql_traer_id_orden;
 
@@ -197,7 +197,7 @@ $consulta_actualizar_items = mysql_query($sql_actualizar_id_orden_item,$conexion
 
 
 
-$sql_traer_items_temporal = "select * from $tabla18    where  no_factura =  '".$_POST['orden_numero']."'   and id_empresa = '".$_SESSION['id_empresa']."' order by id_item ";
+$sql_traer_items_temporal = "select * from $tabla18    where  no_factura =  '".$_POST['orden_numero']."'   and id_empresa = '2' order by id_item ";
 
 $consulta_temporal_definitivo = mysql_query($sql_traer_items_temporal,$conexion);
 
@@ -211,7 +211,7 @@ while($items  =  mysql_fetch_array($consulta_temporal_definitivo))
 
 			$sql_grabar_items = " insert into $tabla15   (no_factura,codigo,descripcion,cantidad,total_item,valor_unitario,id_empresa,estado) 
 
-			values ('".$id_orden['id']."','".$items[2]."','".$items[3]."','".$items[4]."','".$items[5]."','".$items[7]."','".$items[8]."','0')";
+			values ('".$id_orden['id']."','".$items[2]."','".$items[3]."','".$items[4]."','".$items[5]."','".$items[7]."','2','0')";
 
 			$consulta_trasladar_item = mysql_query($sql_grabar_items,$conexion);
 
@@ -219,7 +219,7 @@ while($items  =  mysql_fetch_array($consulta_temporal_definitivo))
 
 			//tengo que traer el valor existente en la base 
 
-			$sql_valor_existente = "select codigo_producto,cantidad from $tabla12 where codigo_producto =  '".$items[2]."'   and id_empresa = '".$_SESSION['id_empresa']."'    ";	
+			$sql_valor_existente = "select codigo_producto,cantidad from $tabla12 where codigo_producto =  '".$items[2]."'   and id_empresa = '2'    ";	
 
 			//echo '<br>'.$sql_valor_existente;
 
@@ -251,7 +251,7 @@ while($items  =  mysql_fetch_array($consulta_temporal_definitivo))
 
 			$sql_actualizar_inventario = "update $tabla12 set cantidad = '".$valor_final_inventario."'   
 
-					 where codigo_producto = '".$items[2]."'  and id_empresa = '".$_SESSION['id_empresa']."'  ";
+					 where codigo_producto = '".$items[2]."'  and id_empresa = '2'  ";
 
 					
 
@@ -273,7 +273,7 @@ while($items  =  mysql_fetch_array($consulta_temporal_definitivo))
 
 		///////////////////////hay que borrar la tabla temporal 
 
-		$sql_borrar_temporal = "delete from $tabla18 where id_empresa = '".$_SESSION['id_empresa']."' ";
+		$sql_borrar_temporal = "delete from $tabla18 where id_empresa = '2' ";
 
 		$consulta_borrar = mysql_query($sql_borrar_temporal,$conexion);
 

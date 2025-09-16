@@ -40,8 +40,8 @@ $sql_placas = "select cli.nombre,cli.identi,cli.direccion,cli.telefono,car.placa
 from $tabla4 as car
 inner join $tabla3 as cli on (cli.idcliente = car.propietario)
 inner join $tabla14 as o  on (o.placa = car.placa) 
- where o.id = '".$_GET['idorden']."'   and   o.id_empresa = '".$_SESSION['id_empresa']."'  and o.estado = '0' ";
- 
+ where o.id = '".$_REQUEST['idorden']."'   and   o.id_empresa = '2'  and o.estado = '0' ";
+//  die($sql_placas);
  //echo '<br>'.$sql_placas;
 $datos = mysql_query($sql_placas,$conexion);
 $filas = mysql_num_rows($datos); 
@@ -51,9 +51,9 @@ if ($filas == 0 ) {echo '<BR><BR>ESTA ORDEN NO SE PUEDE MODIFICAR';}
  $datos = get_table_assoc($datos); 
 
 
-$sql_items_orden = "select * from $tabla15 where no_factura = '".$_GET['idorden']."' order by id_item ";
+$sql_items_orden = "select * from $tabla15 where no_factura = '".$_REQUEST['idorden']."' order by id_item ";
 $consulta_items = mysql_query($sql_items_orden,$conexion);
-$factupan = $_GET['idorden'];
+$factupan = $_REQUEST['idorden'];
 /*
 echo '<pre>';
 print_r($datos);
@@ -192,7 +192,7 @@ exit();
   <br>
 	  <table width="679" border = "1">
       <tr>
-        <td colspan="11"><div align="center">PARTES Y RESPUESTOS </div></td>
+        <td colspan="11"><div align="center">PARTES Y RESPUESTOS**</div></td>
       </tr>
       <tr>
     <td><div align="center">ITEM</div></td>
@@ -222,6 +222,7 @@ exit();
 		  <div id = "nuevodiv">
 				 <?php 
 				  include('mostrar_items.php');
+				  // include('eliminar_items.php');
 				  mostrar_items($factupan);
 				?>
 		 </div>
@@ -324,8 +325,9 @@ exit();
 							$("#nuevodiv").html(a);
 								//alert(data);
 							});	
+              limpiarCamposAgregarItem();
+
 						 });
-				
 					///////////////////////////////////
 						$('#cantipan').keyup(function(b){
 					if (b.which == 13)
@@ -364,9 +366,23 @@ exit();
 			
 			});		////finde la funcion principal de script
 			
+			$(".eliminar").click(function(){
 			
+							var data =  'eliminar =' + $(this).attr('value');
+							$.post('eliminar_items.php',data,function(a){
+								$("#nuevodiv").html(a);
+								//alert(data);
+							});	
+						 });
 			
-			
+			function limpiarCamposAgregarItem(){
+         document.getElementById("codigopan").value='';
+         document.getElementById("descripan").value='';
+         document.getElementById("valor_unit").value='';
+         document.getElementById("cantipan").value='';
+         document.getElementById("totalpan").value='';
+      }
+
 			
 </script>
 

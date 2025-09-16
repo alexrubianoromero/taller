@@ -40,7 +40,7 @@ $sql_eliminar_items = "delete from  $tabla15  where id_item = '".$_POST['elimina
 $consulta_eliminar  = mysql_query($sql_eliminar_items,$conexion);
 
 $sql_actualizar_inventario = "update $tabla12 set cantidad   =  '".$lo_que_queda."'    
-where  codigo_producto = '".$cantidades['codigo']."'  and id_empresa = '".$_SESSION['id_empresa']."'  "; 
+where  codigo_producto = '".$cantidades['codigo']."'  and id_empresa = '2'  "; 
 $actualizar_inventario = mysql_query($sql_actualizar_inventario,$conexion);
 
 include('mostrar_items.php');

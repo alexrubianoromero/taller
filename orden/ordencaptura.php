@@ -41,7 +41,7 @@ include('../funciones.php');
 			   $maximoid = mysql_query($sql_maxima_remision,$conexion);
 			   $maximoid = mysql_fetch_assoc($maximoid);
 */
-         $sql_maxima_remision  = "select contaor from $tabla10  where id_empresa = '".$_SESSION['id_empresa']."'  ";
+         $sql_maxima_remision  = "select contaor from $tabla10  where id_empresa = '2'  ";
          $maximoid = mysql_query($sql_maxima_remision,$conexion);
          $maximoid = mysql_fetch_assoc($maximoid);
 			   	/*
@@ -64,8 +64,8 @@ include('../funciones.php');
 $sql_placas = "select nombre,identi,direccion,telefono,placa,marca,modelo,color,tipo, cli.idcliente  
 from $tabla4 as car
 inner join $tabla3 as cli on (cli.idcliente = car.propietario)
- where car.placa = '".$_GET['placa123']."' 
-  and cli.id_empresa = '".$_SESSION['id_empresa']."'
+ where car.placa = '".$_REQUEST['placa123']."' 
+  and cli.id_empresa = '2'
  ";
  
  //echo '<br>'.$sql_placas;
@@ -289,6 +289,7 @@ include('../colocar_links2.php');
 							$("#nuevodiv").html(a);
 								//alert(data);
 							});	
+              limpiarCamposAgregarItem();
 						 });
 				
 					///////////////////////////////////
@@ -325,6 +326,14 @@ include('../colocar_links2.php');
 							});	
 						 });
 					////////////////////////
+          	function limpiarCamposAgregarItem(){
+         document.getElementById("codigopan").value='';
+         document.getElementById("descripan").value='';
+         document.getElementById("valor_unit").value='';
+         document.getElementById("cantipan").value='';
+         document.getElementById("totalpan").value='';
+      }
+          ////////////////////////
 					
 			
 			});		////finde la funcion principal de script

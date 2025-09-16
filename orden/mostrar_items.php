@@ -13,7 +13,7 @@ function mostrar_items($factupan)
 						echo '<br>';
 						echo '<table border = 1>';
 						echo '<tr>';
-						echo '<td>	ITEM </td>';
+						echo '<td>	ITEM...* </td>';
 						echo '<td>	CODIGO </td>';
 						echo '<td>	DESCRIPCION </td>';
 						echo '<td>	CANTIDAD</td>';
