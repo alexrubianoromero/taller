@@ -1,9 +1,19 @@
 <?php
 session_start();
+$raiz = dirname(dirname(__file__));
+// die($raiz);
+require_once($raiz.'/api/views/itemOrdenView.php');  
+$view = new itemOrdenView();
+
+// echo '<pre>';
+// print_r($_REQUEST);
+// echo '</pre>';
+// die();
+
 ?>
 
 <!DOCTYPE html>
-<html lang="es"  class"no-js">
+<html lang="es" >
 <head>
 	<meta charset="UTF-8">
 	<title>orde captura</title>
@@ -15,12 +25,6 @@ session_start();
 <?php
 
 
-/*
-echo '<pre>';
-print_r($_GET);
-echo '</pre>';
-exit();
-*/
 
 
 
@@ -134,100 +138,18 @@ exit();
     </textarea>
         </label></td>
       </tr>
-     <!-- 
-	  <tr>
-        <td colspan="11"><div align="center">PARTES Y RESPUESTOS </div></td>
-      </tr>
-	 
-      <tr>
-        <td><div align="center">ITEM</div></td>
-        <td ><div align="center">COD </div></td>
-        <td ><div align="center">DESCRIPCION</div></td>
-        <td><div align="center">VR Unit </div></td>
-        <td>CANT.</td>
-        <td >TOTAL</td>
-        <td ><div align="center"></div></td>
-      </tr>
-	  -->
+    
 	  
 	  
-      <?php
-	  /*
-     $no_item = 0 ;
-     while($items = mysql_fetch_array($consulta_items))
-	 		 {
-			 $i++;
-	 			echo '<tr>
-				<td width="34">'.$i.'</td>
-                <td width="38">'.$items['codigo'].'</td>
-    			<td width="149">'.$items['descripcion'].'</td>
-    			<td width="82">'.$items['valor_unitario'].'</td>
-    			<td width="87">'.$items['cantidad'].'</td>
-   			    <td width="85">'.$items['total_item'].'</td>
-   				 <td width="77"></td>
-					</tr>
-				';
-				
-			 } 
-  */			 
-  ?>
-      <!--
-  <tr>
-    <td width="34">&nbsp;</td>
    
-    <td width="38"><label>
-      <input name="codigopan" type="text" id = "codigopan" size="5" />
-    </label></td>
-    <td width="149"><input type="text" name="descripan" id = "descripan" />
-    <div id = "descripcion"></div></td>
-    <td width="82"><input type="text" name="valor_unit" id = "valor_unit" size = "10" /></td>
-    <td width="87"><input name="exispan" type="text" id = "exispan" size="10" /></td>
-    <td width="85"><input name="cantipan" type="text" id = "cantipan"  size ="10"/></td>
-    <td width="77"><input name="totalpan" type="text" id = "totalpan" size="15" /></td>
-    <td width="75"><button type = "button" id = "agregar_item">Agregar</button></td>
-	
-  </tr>
-  -->
-  
-  <br>
-	  <table width="679" border = "1">
-      <tr>
-        <td colspan="11"><div align="center">PARTES Y RESPUESTOS**</div></td>
-      </tr>
-      <tr>
-    <td><div align="center">ITEM</div></td>
-    <td><div align="center">COD </div></td>
-    <td><div align="center">DESCRIPCION</div></td>
-    <td><div align="center">VR Unit </div></td>
-    <td>EXIS</td>
-    <td>CANT.</td>
-    <td>TOTAL</td>
-    <td><div align="center"></div></td>
-  </tr>
-  <tr>
-    <td width="34">&nbsp;</td>
-    <td width="38"><label>
-      <input name="codigopan" type="text" id = "codigopan" size="5" />
-    </label></td>
-    <td width="149"><input type="text" name="descripan" id = "descripan" />
-    <div id = "descripcion"></div></td>
-    <td width="82"><input type="text" name="valor_unit" id = "valor_unit" size = "10" /></td>
-    <td width="87"><input name="exispan" type="text" id = "exispan" size="10" /></td>
-    <td width="85"><input name="cantipan" type="text" id = "cantipan"  size ="10"/></td>
-    <td width="77"><input name="totalpan" type="text" id = "totalpan" size="15" /></td>
-    <td width="75"><button type = "button" id = "agregar_item">Agregar</button></td>
-  </tr>
-    </table>
-  
+      <input type="text"  id="idOrdenOculto"  value="<?php   echo $_REQUEST['idorden'];?>">
 		  <div id = "nuevodiv">
 				 <?php 
-				  include('mostrar_items.php');
-				  // include('eliminar_items.php');
-				  mostrar_items($factupan);
+         $view->mostrarItemsNuevo($_REQUEST['idorden']);
 				?>
 		 </div>
-		 <br>
-  </table>
+	
+
   <table border = "1">
       <tr>
         <td colspan="7"><div align="center">INVENTARIO</div></td>

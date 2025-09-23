@@ -20,7 +20,7 @@ placa,
 id,
 orden
  from $tabla14  where id_empresa = '".$_SESSION['id_empresa']."' and tipo_orden < '2'  order by id desc   ";
-
+// die($sql_muestre_ordenes);
 $consulta_ordenes = mysql_query($sql_muestre_ordenes,$conexion);
 
 ?>
@@ -41,7 +41,7 @@ echo '<table border= "1">';
 				echo '<a href="orden_detallado.php?idorden='.$ordenes['0'].'">Ver Detalle</a>';
 				echo '</h3></td>'; 
 				echo  '<td><h3>';
-				echo '<a href="orden_modificar.php?idorden='.$ordenes['0'].'">Modificar</a>';
+				echo '<a href="../api/ordenes.php?idorden='.$ordenes['0'].'&opcion=pantallaModificarOrden">Modificar</a>';
 				echo '</h3></td>';
 				 
 				echo  '<td><h3>';

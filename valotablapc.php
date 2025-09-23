@@ -29,9 +29,9 @@ $nombrebase = "base_robertocars";
 */
 
 $servidor = "localhost";
-$usuario = "";
-$clave  = "";
-$nombrebase = "";
+$usuario = "ctwtvsxj_admin";
+$clave  = "ElMejorProgramador***";
+$nombrebase = "ctwtvsxj_base_robertocars_pruebas";
 
 
 

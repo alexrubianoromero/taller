@@ -13,6 +13,9 @@
 <body>
 <? 
 include('../valotablapc.php');
+//limpiar las tablas temporales 
+
+
 $sql_carros ="select idcarro,placa from $tabla4";
 $consulta_placas = mysql_query($sql_carros,$conexion);
 ?>
@@ -26,14 +29,16 @@ $consulta_placas = mysql_query($sql_carros,$conexion);
   <tr>
     <td width="310"><h2>PLACA</h2></td>
     <td width="144"><h2>
-      <input type="placa"  id = "placa123" name="textfield">
+		<input type="hidden" id ="indVerifPlaca" value=0>
+		<div id="divInfoPlaca"></div>
+      <input type="text"  id = "placa123" name="textfield" onkeyup="verifiquePlaca();">
     </h2></td>
     <td width="124"><h2>
-      <label>      </label>
+      <label>    </label>
     </h2></td>
   </tr>
   <tr>
-    <td> <button type ="button"  id = "crear_orden" ><h3>SIGUIENTE</h3></button></td>
+    <td> <button type ="button"  id = "crear_orden"  ><h3>SIGUIENTE</h3></button></td>
     <td>&nbsp;</td>
     <td>&nbsp;</td>
   </tr>
@@ -64,8 +69,57 @@ $consulta_placas = mysql_query($sql_carros,$conexion);
 <script src="../js/jquery.js" type="text/javascript"></script>
 
 <script language="JavaScript" type="text/JavaScript">
+
+	function verifiquePlaca()
+	{
+		var placa =  document.getElementById("placa123").value;
+		const http=new XMLHttpRequest();
+		const url = '../api/api.php';
+		http.onreadystatechange = function(){
+			if(this.readyState == 4 && this.status ==200){
+				console.log(this.responseText);
+				var  resp = JSON.parse(this.responseText); 
+				document.getElementById("indVerifPlaca").value = resp.filas;
+				if(resp.filas == 0)
+				{
+					document.getElementById("divInfoPlaca").innerHTML  = 'No existe placa!!!';
+				}
+				else{
+					document.getElementById("divInfoPlaca").innerHTML  = 'Propietario: '+resp.nombre;
+
+				}
+			}
+		};
+		http.open("POST",url);
+		http.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+		http.send(
+			"opcion=verificarPlaca"
+			+ "&placa="+placa
+		);
+	}
+
+					
+	
+    function creacionOrdenNuevaForma(placa){
+        const http=new XMLHttpRequest();
+        const url = '../api/api.php';
+        http.onreadystatechange = function(){
+            if(this.readyState == 4 && this.status ==200){
+				var  resp = JSON.parse(this.responseText); 
+				// $(window).attr('location', 'orden_modificar.php?idorden='+resp);
+				$(window).attr('location', '../api/ordenes.php?idorden='+resp+'&opcion=pantallaModificarOrden');
+				// echo '<a href="../api/ordenes.php?idorden='.$ordenes['0'].'&opcion=pantallaModificarOrden">Modificar</a>';
+				
+            }
+        };
+        http.open("POST",url);
+        http.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+        http.send("opcion=creacionOrdenNuevaForma"
+            +"&placa="+placa  
+        );
+    }
             
-			$(document).ready(function(){
+$(document).ready(function(){
                
 			   /*
 			    $("#empresapan").change(function(event){
@@ -95,16 +149,25 @@ $consulta_placas = mysql_query($sql_carros,$conexion);
 					  //////////////////////////
 					  
 					  $("#crear_orden").click(function(){
-								var placa123 =$("#placa123").val();
-								$(window).attr('location', 'ordencaptura.php?placa123='+placa123);
-									//alert(data);
-								});	
-							//});
-							
-					  /////////////////////////
-					  
+
+							    
+								if($("#indVerifPlaca").val()== 0)
+								{
+									alert('No se puede crear la orden placa no existe');
+									
+								}else{
+									// cree la orden y asignelo  y envieselo al orden captura
+									//una funcion que vaya mire como va el contador creer la orden y le sume 1 a eso
+
+									var placa123 =$("#placa123").val();
+									 creacionOrdenNuevaForma(placa123);
+										// $(window).attr('location', 'ordencaptura.php?placa123='+placa123);
+
+								}
+
+					  });	
+
 					
-					
-		 });			
+});			
           	
 </script>
