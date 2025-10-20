@@ -14,11 +14,6 @@ class Conexion {
     // private $nombreBaseDatos = 'ctwtvsxj_base_parqueaderos';
     // private $conexion; 
 
-    private $host = 'localhost';
-    private $usuario = '';
-    private $contrasena = "";
-    private $nombreBaseDatos = "";
-    private $conexion; 
     
     public function connectMysql(){
         try {

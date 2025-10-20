@@ -28,10 +28,7 @@ $clave  = "peluche2016";
 $nombrebase = "base_robertocars";
 */
 
-$servidor = "localhost";
-$usuario = "ctwtvsxj_admin";
-$clave  = "ElMejorProgramador***";
-$nombrebase = "ctwtvsxj_base_robertocars_pruebas";
+
 
 
 

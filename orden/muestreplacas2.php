@@ -14,7 +14,7 @@
 <? 
 include('../valotablapc.php');
 //limpiar las tablas temporales 
-
+// die();
 
 $sql_carros ="select idcarro,placa from $tabla4";
 $consulta_placas = mysql_query($sql_carros,$conexion);
@@ -31,7 +31,7 @@ $consulta_placas = mysql_query($sql_carros,$conexion);
     <td width="144"><h2>
 		<input type="hidden" id ="indVerifPlaca" value=0>
 		<div id="divInfoPlaca"></div>
-      <input type="text"  id = "placa123" name="textfield" onkeyup="verifiquePlaca();">
+      <input type="text"  id = "placa123" name="textfield" ;">
     </h2></td>
     <td width="124"><h2>
       <label>    </label>
@@ -151,19 +151,19 @@ $(document).ready(function(){
 					  $("#crear_orden").click(function(){
 
 							    
-								if($("#indVerifPlaca").val()== 0)
-								{
-									alert('No se puede crear la orden placa no existe');
+								// if($("#indVerifPlaca").val()== 0)
+								// {
+								// 	alert('No se puede crear la orden placa no existe');
 									
-								}else{
+								// }else{
 									// cree la orden y asignelo  y envieselo al orden captura
 									//una funcion que vaya mire como va el contador creer la orden y le sume 1 a eso
 
 									var placa123 =$("#placa123").val();
-									 creacionOrdenNuevaForma(placa123);
-										// $(window).attr('location', 'ordencaptura.php?placa123='+placa123);
+									//  creacionOrdenNuevaForma(placa123);
+										$(window).attr('location', 'ordencaptura.php?placa123='+placa123);
 
-								}
+								// }
 
 					  });	
 
